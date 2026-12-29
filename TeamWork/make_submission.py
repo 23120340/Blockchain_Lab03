@@ -1,18 +1,18 @@
-"""Đóng gói bài nộp: báo cáo nhóm + 4 file cá nhân.
+"""Đóng gói bài nộp: báo cáo nhóm + 2 file cá nhân.
 
     python make_submission.py
 
 Cần có sẵn:
     ca_nhan/<MSSV>.pdf   file cá nhân của từng thành viên (link repo + ảnh chụp submission challenge 0-5)
     report/Report.pdf    báo cáo nhóm
-Tạo submission/<MSSV1>_<MSSV2>_<MSSV3>_<MSSV4>.zip.
+Tạo submission/<MSSV1>_<MSSV2>.zip.
 """
 import os
 import sys
 import zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MSSV = ["23120287", "23120288", "23120332", "23120340"]
+MSSV = ["23120332", "23120340"]
 
 
 def main():
