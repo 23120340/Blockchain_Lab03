@@ -23,10 +23,10 @@ TeamWork/                   bài nhóm
 | --- | --- | --- |
 | 0 | [Tokenization](https://speedrunethereum.com/challenge/tokenization) | [PersonalWork/Tokenization](PersonalWork/Tokenization/), [web](https://tokenization-theta.vercel.app), [Etherscan](https://sepolia.etherscan.io/address/0x2bec30f97d5a866c98018b80555d5dcf20e06469) |
 | 1 | [Crowdfunding](https://speedrunethereum.com/challenge/crowdfunding) | [PersonalWork/Crowdfunding](PersonalWork/Crowdfunding/), [web](https://crowdfunding-coral-six.vercel.app/crowdfund), [Etherscan](https://sepolia.etherscan.io/address/0xc7259365fb1b83a21147941edd1289ab4c9226bb) |
-| 2 | [Token Vendor](https://speedrunethereum.com/challenge/token-vendor) | [PersonalWork/TokenVendor](PersonalWork/TokenVendor/) (chưa lên Sepolia) |
-| 3 | [Dice Game](https://speedrunethereum.com/challenge/dice-game) | [PersonalWork/DiceGame](PersonalWork/DiceGame/) (chưa lên Sepolia) |
+| 2 | [Token Vendor](https://speedrunethereum.com/challenge/token-vendor) | [PersonalWork/TokenVendor](PersonalWork/TokenVendor/), [web](https://tokenvendor-five-khaki.vercel.app/token-vendor), [Etherscan](https://sepolia.etherscan.io/address/0xfc68c54e76349015d58670b3c15af71b45ea7087) |
+| 3 | [Dice Game](https://speedrunethereum.com/challenge/dice-game) | [PersonalWork/DiceGame](PersonalWork/DiceGame/), [web](https://dicegame-kohl-tau.vercel.app/dice), [Etherscan](https://sepolia.etherscan.io/address/0x9405891dcdf0336076467db32daf4274215a0d0c) |
 | 4 | [Build a DEX](https://speedrunethereum.com/challenge/dex) | [PersonalWork/BuildADEX](PersonalWork/BuildADEX/), [web](https://buildadex.vercel.app/dex), [Etherscan](https://sepolia.etherscan.io/address/0x2fd785c55cdbb9a9fea430f34d9e214e890e09bf) |
-| 5 | [Oracles](https://speedrunethereum.com/challenge/oracles) | [PersonalWork/Oracles](PersonalWork/Oracles/) (chưa lên Sepolia) |
+| 5 | [Oracles](https://speedrunethereum.com/challenge/oracles) | [PersonalWork/Oracles](PersonalWork/Oracles/), [web](https://oracles-six.vercel.app/optimistic), [Etherscan](https://sepolia.etherscan.io/address/0x9388eac78c21d8e4f39cd1ae8e0817e4a6bb199b) |
 
 Chạy challenge 4 (cần Node 22.13 trở lên và Yarn):
 

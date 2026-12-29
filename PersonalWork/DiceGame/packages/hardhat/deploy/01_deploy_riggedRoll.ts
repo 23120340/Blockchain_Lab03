@@ -19,7 +19,7 @@ export default deployScript(
       args: [diceGame.address],
     });
 
-    // riggedRoll() needs 0.002 ETH per roll and live networks have no faucet button, so send enough for two rolls.
+    // riggedRoll() needs 0.002 ETH per roll and live networks have no faucet button, so send enough for the first one.
     const balance = BigInt(
       (await env.network.provider.request({
         method: "eth_getBalance",
@@ -27,7 +27,7 @@ export default deployScript(
       })) as `0x${string}`,
     );
     if (balance === 0n) {
-      await env.tx({ account: deployer, to: riggedRoll.address, value: parseEther("0.004") });
+      await env.tx({ account: deployer, to: riggedRoll.address, value: parseEther("0.002") });
     }
 
     if (FRONTEND_ADDRESS) {

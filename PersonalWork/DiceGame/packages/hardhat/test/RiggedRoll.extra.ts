@@ -24,7 +24,7 @@ describe("RiggedRoll: extra checks", function () {
     );
   });
 
-  it("every roll it makes is a win, and the testnet funding covers repeated wins", async function () {
+  it("every roll it makes is a win, and a funded game makes it profitable", async function () {
     const { ethers, networkHelpers, diceGame, rigged } = await setup();
     const address = await rigged.getAddress();
     let wins = 0;

@@ -34,7 +34,7 @@ export default deployScript(
       await env.tx({
         account: deployer,
         to: diceGame.address,
-        value: parseEther(isLocal ? "0.05" : "0.015"),
+        value: parseEther(isLocal ? "0.05" : "0.001"),
       });
     }
 
