@@ -1,20 +1,37 @@
-# Challenge 4: Build a DEX
+# Lab03: Speedrun Ethereum
 
-Bài làm [Build a DEX](https://speedrunethereum.com/challenge/dex) của Speedrun Ethereum, kèm demo mở rộng và báo cáo nhóm.
+Bài tập gồm hai phần: cá nhân làm challenge 0 đến 5, nhóm viết báo cáo và làm demo mở rộng cho challenge 4 (Build a DEX).
 
-| Thư mục | Nội dung |
-| --- | --- |
-| [challenge-dex](challenge-dex/) | Bài làm challenge: `DEX.sol` đổi ETH ↔ BAL theo `x * y = k`, web Scaffold-ETH 2 |
-| [code](code/) | Demo mở rộng: DEX theo thiết kế Uniswap v2 (Factory, Pair, Router, oracle TWAP) |
-| [frontend](frontend/) | Web của demo mở rộng (React, Vite) |
-| [report](report/) | Báo cáo nhóm ([PDF](report/Report.pdf)) |
+```
+PersonalWork/               bài cá nhân
+  Tokenization/             challenge 0
+  Crowdfunding/             challenge 1
+  TokenVendor/              challenge 2
+  DiceGame/                 challenge 3
+  BuildADEX/                challenge 4
+  Oracles/                  challenge 5
+Team/                       bài nhóm
+  report/                   báo cáo nhóm (Report.pdf)
+  code/                     demo mở rộng: DEX theo thiết kế Uniswap v2
+  frontend/                 web của demo mở rộng
+  make_submission.py        đóng gói bài nộp
+```
 
-## Chạy challenge
+## Bài cá nhân
 
-Cần Node 22.13 trở lên và Yarn.
+| # | Challenge | Bài làm |
+| --- | --- | --- |
+| 0 | [Tokenization](https://speedrunethereum.com/challenge/tokenization) | [PersonalWork/Tokenization](PersonalWork/Tokenization/) |
+| 1 | [Crowdfunding](https://speedrunethereum.com/challenge/crowdfunding) | [PersonalWork/Crowdfunding](PersonalWork/Crowdfunding/) (mới có bộ khung) |
+| 2 | [Token Vendor](https://speedrunethereum.com/challenge/token-vendor) | [PersonalWork/TokenVendor](PersonalWork/TokenVendor/) (mới có bộ khung) |
+| 3 | [Dice Game](https://speedrunethereum.com/challenge/dice-game) | [PersonalWork/DiceGame](PersonalWork/DiceGame/) (mới có bộ khung) |
+| 4 | [Build a DEX](https://speedrunethereum.com/challenge/dex) | [PersonalWork/BuildADEX](PersonalWork/BuildADEX/) |
+| 5 | [Oracles](https://speedrunethereum.com/challenge/oracles) | [PersonalWork/Oracles](PersonalWork/Oracles/) (mới có bộ khung) |
+
+Chạy challenge 4 (cần Node 22.13 trở lên và Yarn):
 
 ```bash
-cd challenge-dex
+cd PersonalWork/BuildADEX
 yarn install
 yarn test            # 12 ca chính thức + 10 ca viết thêm
 
@@ -23,14 +40,18 @@ yarn deploy --reset  # terminal 2
 yarn start           # terminal 3, mở http://localhost:3000/dex
 ```
 
-Triển khai lên Sepolia và nộp: xem [HUONG_DAN_NOP.md](challenge-dex/HUONG_DAN_NOP.md).
+Triển khai lên Sepolia và nộp: xem [HUONG_DAN_NOP.md](PersonalWork/BuildADEX/HUONG_DAN_NOP.md).
 
-## Chạy demo mở rộng
+## Bài nhóm
+
+Báo cáo: [Report.pdf](Team/report/Report.pdf). Chạy demo mở rộng:
 
 ```bash
-cd code && npm ci
+cd Team/code && npm ci
 npx hardhat test                            # 83 ca
 npx hardhat run scripts/sandwich-demo.js    # tấn công kẹp, có và không có giới hạn trượt giá
 ```
 
-Chạy web: xem [code/README.md](code/README.md).
+Chạy web: xem [Team/code/README.md](Team/code/README.md).
+
+Đóng gói: đặt `<MSSV>.pdf` của từng thành viên vào `Team/ca_nhan/`, rồi chạy `python Team/make_submission.py`.
