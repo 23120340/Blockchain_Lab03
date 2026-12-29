@@ -1,0 +1,79 @@
+{
+  "network": "localhost",
+  "chainId": 31337,
+  "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "deployedAt": "2026-12-16T06:56:49.417Z",
+  "startBlock": 0,
+  "contracts": {
+    "DexFactory": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "DexRouter": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "DexTwapOracle": "0xB7f8BC63BbcaD18155201308C8f3540b07f84F5e"
+  },
+  "constructorArgs": {
+    "DexRouter": [
+      "0x5FbDB2315678afecb367f032d93F642f64180aa3"
+    ],
+    "DexTwapOracle": [
+      "0x87c170b49d0e60bA8d298805DAD96892A6D29d0f",
+      600
+    ]
+  },
+  "tokens": [
+    {
+      "address": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "name": "Token A",
+      "symbol": "TKA",
+      "decimals": 18,
+      "constructorArgs": [
+        "Token A",
+        "TKA",
+        "18",
+        "1000000000000000000000",
+        "600",
+        "1000000000000000000000000"
+      ]
+    },
+    {
+      "address": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "name": "Token B",
+      "symbol": "TKB",
+      "decimals": 18,
+      "constructorArgs": [
+        "Token B",
+        "TKB",
+        "18",
+        "1000000000000000000000",
+        "600",
+        "1000000000000000000000000"
+      ]
+    },
+    {
+      "address": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "name": "Token C (6 số thập phân)",
+      "symbol": "TKC",
+      "decimals": 6,
+      "constructorArgs": [
+        "Token C (6 số thập phân)",
+        "TKC",
+        "6",
+        "1000000000",
+        "600",
+        "1000000000000"
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "address": "0x87c170b49d0e60bA8d298805DAD96892A6D29d0f",
+      "token0": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+      "token1": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "label": "TKA/TKB"
+    },
+    {
+      "address": "0x440a6Db847A6329Fcbc227fb578736964afB6E2F",
+      "token0": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+      "token1": "0xDc64a140Aa3E981100a9becA4E685f962f0cF6C9",
+      "label": "TKB/TKC"
+    }
+  ]
+}

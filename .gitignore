@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.local
+.review/
+submission/
+ca_nhan/
+report/*.aux
+report/*.log
+report/*.out
+# Cấu hình công cụ AI đi kèm bộ khung Scaffold-ETH, không thuộc bài làm
+challenge-dex/.agents/
+challenge-dex/.ai/
+challenge-dex/.claude/
+challenge-dex/.cursor/
+challenge-dex/.opencode/

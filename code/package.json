@@ -1,0 +1,28 @@
+{
+  "name": "dex-lab03",
+  "version": "1.0.0",
+  "description": "Sàn phi tập trung AMM tích không đổi (x·y=k) theo thiết kế Uniswap v2, viết lại bằng Solidity 0.8",
+  "private": true,
+  "license": "GPL-3.0",
+  "type": "commonjs",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "coverage": "hardhat coverage",
+    "gas": "hardhat test",
+    "node": "hardhat node",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "seed": "hardhat run scripts/seed.js --network localhost",
+    "verify:sepolia": "hardhat run scripts/verify.js --network sepolia",
+    "sandwich": "hardhat run scripts/sandwich-demo.js",
+    "test:mutation": "node scripts/mutation.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.6.1"
+  }
+}

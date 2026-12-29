@@ -1,0 +1,129 @@
+@import "@fontsource/montserrat/vietnamese-400.css";
+@import "@fontsource/montserrat/vietnamese-500.css";
+@import "@fontsource/montserrat/vietnamese-600.css";
+@import "@fontsource/montserrat/vietnamese-700.css";
+@import "@fontsource/montserrat/latin-400.css";
+@import "@fontsource/montserrat/latin-500.css";
+@import "@fontsource/montserrat/latin-600.css";
+@import "@fontsource/montserrat/latin-700.css";
+@import "@fontsource/montserrat/latin-ext-400.css";
+@import "@fontsource/montserrat/latin-ext-600.css";
+@import "@fontsource/vina-sans/vietnamese-400.css";
+@import "@fontsource/vina-sans/latin-400.css";
+@import "@fontsource/vina-sans/latin-ext-400.css";
+@import "tailwindcss";
+
+/* Chủ đề trung tâm: font, màu, bán kính, chuyển động. Không đặt font trực tiếp trong component. */
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Vina Sans", "Montserrat", sans-serif;
+  --color-ink: #05070d;
+  --color-accent: #7dd3fc;
+  --color-accent-2: #a7f3d0;
+  --color-warn: #fcd34d;
+  --color-danger: #fca5a5;
+  --ease-smooth: cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-ink);
+}
+body {
+  @apply font-sans text-white antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.01em;
+  font-weight: 400;
+}
+
+/* Nền: lưới mờ + hai quầng sáng trôi chậm (parallax nhẹ theo cuộn). */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% -20%, rgba(125, 211, 252, 0.08), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 56px 56px;
+}
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  opacity: 0.22;
+  animation: drift 22s var(--ease-smooth) infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translate3d(6vw, 4vh, 0) scale(1.1);
+  }
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.glass-strong {
+  background: rgba(10, 13, 22, 0.72);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Xuất hiện khi cuộn tới: mờ → rõ, trượt lên, phóng nhẹ. Độ trễ đặt qua --d. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.7s var(--ease-smooth),
+    transform 0.7s var(--ease-smooth);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.page-enter {
+  animation: pageIn 0.45s var(--ease-smooth);
+}
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+input[type="range"] {
+  accent-color: #e0f2fe;
+}
+::selection {
+  background: rgba(125, 211, 252, 0.35);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

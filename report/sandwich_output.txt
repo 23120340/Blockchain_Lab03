@@ -1,0 +1,25 @@
+
+=== Lượt 1: pool 1000 TKA / 1000 TKB, nạn nhân đổi 10 TKA, dung sai 0.5% ===
+Báo giá cho nạn nhân: 9.87158 TKB; amountOutMin = 9.822222 TKB
+Nạn nhân gửi giao dịch 0xc9e887c3… (phí ưu tiên 2 gwei), đang chờ trong mempool
+Kẻ tấn công thấy: swapExactTokensForTokens(amountIn = 10.0, amountOutMin = 9.822222)
+Kẻ tấn công gửi lệnh mua 50 TKA (phí 10 gwei) và lệnh bán lại (phí 1 gwei)
+Khối 16: thứ tự giao dịch
+  kẻ tấn công  thành công
+  nạn nhân    REVERT
+      sau lệnh chạy trước, 10 TKA chỉ đổi được 8.959305 TKB < amountOutMin → InsufficientOutputAmount
+  kẻ tấn công  thành công
+Nạn nhân không mất gì ngoài phí gas: giao dịch bị hủy
+Kẻ tấn công lỗ 0.285367 TKA
+
+=== Lượt 2: pool 1000 TKA / 1000 TKB, nạn nhân đổi 10 TKA, dung sai 50% ===
+Báo giá cho nạn nhân: 9.87158 TKB; amountOutMin = 4.93579 TKB
+Nạn nhân gửi giao dịch 0x44a89f95… (phí ưu tiên 2 gwei), đang chờ trong mempool
+Kẻ tấn công thấy: swapExactTokensForTokens(amountIn = 10.0, amountOutMin = 4.93579)
+Kẻ tấn công gửi lệnh mua 50 TKA (phí 10 gwei) và lệnh bán lại (phí 1 gwei)
+Khối 32: thứ tự giao dịch
+  kẻ tấn công  thành công
+  nạn nhân    thành công
+  kẻ tấn công  thành công
+Nạn nhân nhận 8.959305 TKB, ít hơn báo giá 0.912275 TKB (9.24%)
+Kẻ tấn công lãi 0.641886 TKA
