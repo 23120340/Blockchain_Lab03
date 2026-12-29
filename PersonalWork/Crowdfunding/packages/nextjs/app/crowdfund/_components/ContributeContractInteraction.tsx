@@ -5,6 +5,7 @@ import { Address } from "@scaffold-ui/components";
 import { useWatchBalance } from "@scaffold-ui/hooks";
 import humanizeDuration from "humanize-duration";
 import { formatEther, parseEther } from "viem";
+import { hardhat } from "viem/chains";
 import { useAccount } from "wagmi";
 import { useDeployedContractInfo, useScaffoldReadContract, useScaffoldWriteContract } from "~~/hooks/scaffold-eth";
 import { useTargetNetwork } from "~~/hooks/scaffold-eth/useTargetNetwork";
@@ -19,6 +20,8 @@ export const ContributeContractInteraction = ({ address }: { address?: string })
   const { data: fundingRecipientBalance } = useWatchBalance({ address: fundingRecipientContract?.address });
 
   const { targetNetwork } = useTargetNetwork();
+  // ETH thử trên testnet khó xin, nên mỗi lần bấm chỉ góp 0,001 ETH.
+  const contributeAmount = targetNetwork.id === hardhat.id ? "0.5" : "0.001";
 
   const { data: threshold } = useScaffoldReadContract({
     contractName: "CrowdFund",
@@ -128,13 +131,13 @@ export const ContributeContractInteraction = ({ address }: { address?: string })
             className="btn btn-primary uppercase"
             onClick={async () => {
               try {
-                await writeContractAsync({ functionName: "contribute", value: parseEther("0.5") });
+                await writeContractAsync({ functionName: "contribute", value: parseEther(contributeAmount) });
               } catch (err) {
                 console.error("Error calling contribute function", err);
               }
             }}
           >
-            🤝 Contribute 0.5 ether!
+            🤝 Contribute {contributeAmount} ether!
           </button>
         </div>
       </div>
