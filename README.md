@@ -21,11 +21,11 @@ TeamWork/                   bài nhóm
 
 | # | Challenge | Bài làm |
 | --- | --- | --- |
-| 0 | [Tokenization](https://speedrunethereum.com/challenge/tokenization) | [PersonalWork/Tokenization](PersonalWork/Tokenization/) |
+| 0 | [Tokenization](https://speedrunethereum.com/challenge/tokenization) | [PersonalWork/Tokenization](PersonalWork/Tokenization/), [web](https://tokenization-theta.vercel.app), [Etherscan](https://sepolia.etherscan.io/address/0x2bec30f97d5a866c98018b80555d5dcf20e06469) |
 | 1 | [Crowdfunding](https://speedrunethereum.com/challenge/crowdfunding) | [PersonalWork/Crowdfunding](PersonalWork/Crowdfunding/) (mới có bộ khung) |
 | 2 | [Token Vendor](https://speedrunethereum.com/challenge/token-vendor) | [PersonalWork/TokenVendor](PersonalWork/TokenVendor/) (mới có bộ khung) |
 | 3 | [Dice Game](https://speedrunethereum.com/challenge/dice-game) | [PersonalWork/DiceGame](PersonalWork/DiceGame/) (mới có bộ khung) |
-| 4 | [Build a DEX](https://speedrunethereum.com/challenge/dex) | [PersonalWork/BuildADEX](PersonalWork/BuildADEX/) |
+| 4 | [Build a DEX](https://speedrunethereum.com/challenge/dex) | [PersonalWork/BuildADEX](PersonalWork/BuildADEX/), [web](https://buildadex.vercel.app/dex), [Etherscan](https://sepolia.etherscan.io/address/0x2fd785c55cdbb9a9fea430f34d9e214e890e09bf) |
 | 5 | [Oracles](https://speedrunethereum.com/challenge/oracles) | [PersonalWork/Oracles](PersonalWork/Oracles/) (mới có bộ khung) |
 
 Chạy challenge 4 (cần Node 22.13 trở lên và Yarn):
@@ -39,6 +39,8 @@ yarn chain           # terminal 1
 yarn deploy --reset  # terminal 2
 yarn start           # terminal 3, mở http://localhost:3000/dex
 ```
+
+Web đang trỏ Sepolia. Muốn dùng chain trên máy, đổi `chains.sepolia` thành `chains.hardhat` trong `packages/nextjs/scaffold.config.ts` trước khi `yarn start`.
 
 Triển khai lên Sepolia và nộp: xem [HUONG_DAN_NOP.md](PersonalWork/BuildADEX/HUONG_DAN_NOP.md).
 

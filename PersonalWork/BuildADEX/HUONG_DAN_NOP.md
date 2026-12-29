@@ -38,7 +38,9 @@ yarn vercel --prod
 **Xong khi:** mở link Vercel, trang `/dex` hiện số ETH và BAL trong pool, và swap thử được bằng MetaMask ở mạng Sepolia.
 
 ## 6. Nộp
-Vào https://speedrunethereum.com/challenge/dex, kết nối ví, nộp hai link: web Vercel và địa chỉ DEX trên Etherscan.
+Vào https://speedrunethereum.com/challenge/dex, kết nối ví, nộp hai link:
+- Web: https://buildadex.vercel.app
+- Etherscan: https://sepolia.etherscan.io/address/0x2fd785c55cdbb9a9fea430f34d9e214e890e09bf
 
 Chụp màn hình trang submission để đưa vào file cá nhân. **Xong khi:** challenge hiện là đã nộp và đã có ảnh chụp.
 
@@ -55,4 +57,5 @@ python ../../TeamWork/make_submission.py
 **Xong khi:** có `../../TeamWork/submission/<4 MSSV>.zip`, gồm 4 file cá nhân và báo cáo nhóm.
 
 ## Chạy thử trên máy
+Trong `packages/nextjs/scaffold.config.ts`, đổi `chains.sepolia` thành `chains.hardhat` (nhớ đổi lại trước khi deploy web).
 Ba terminal: `yarn chain`, `yarn deploy --reset`, `yarn start`, rồi mở http://localhost:3000/dex. Chạy test: `yarn test`.

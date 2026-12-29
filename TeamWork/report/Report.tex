@@ -422,6 +422,8 @@ challenge, \code{TeamWork/code} và \code{TeamWork/frontend} là bản mở rộ
 
 \textbf{Challenge.} Trong \code{PersonalWork/BuildADEX}: \code{yarn install}, rồi ở ba terminal chạy \code{yarn chain},
 \code{yarn deploy --reset}, \code{yarn start}; mở \code{http://localhost:3000/dex}. Kiểm thử: \code{yarn test}.
+Mã trong repo trỏ web vào Sepolia (bản chạy sẵn: \url{https://buildadex.vercel.app/dex}); để dùng chain trên máy, đổi
+\code{chains.sepolia} thành \code{chains.hardhat} trong \code{packages/nextjs/scaffold.config.ts}.
 
 \textbf{Bản mở rộng.} Chạy \code{npm ci} trong \code{TeamWork/code} và \code{TeamWork/frontend}. Trong \code{TeamWork/code}: \code{npx hardhat node},
 rồi \code{npx hardhat run scripts/deploy.js --network localhost}. Script triển khai Factory, Router, ba token thử (TKA, TKB
