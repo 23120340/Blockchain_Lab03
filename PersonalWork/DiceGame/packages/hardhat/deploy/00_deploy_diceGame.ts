@@ -19,20 +19,27 @@ export default deployScript(
       args: [],
     });
 
-    // env.deploy ignores `value`; fund the contract separately (DiceGame has receive())
-    await env.tx({
-      account: deployer,
-      to: diceGame.address,
-      value: parseEther("0.05"),
-    });
+    // env.deploy ignores `value`; fund the contract separately (DiceGame has receive()).
+    // Testnet ETH is scarce, so live networks get less. Skip it when the contract already holds ETH.
+    const isLocal = env.name === "default" || env.name === "localhost";
+    const getBalance = async () =>
+      BigInt(
+        (await env.network.provider.request({
+          method: "eth_getBalance",
+          params: [diceGame.address, "latest"],
+        })) as `0x${string}`,
+      );
+
+    if ((await getBalance()) === 0n) {
+      await env.tx({
+        account: deployer,
+        to: diceGame.address,
+        value: parseEther(isLocal ? "0.05" : "0.015"),
+      });
+    }
 
     console.log("Deployed Dice Game Contract Address", diceGame.address);
-
-    const balanceHex = (await env.network.provider.request({
-      method: "eth_getBalance",
-      params: [diceGame.address, "latest"],
-    })) as `0x${string}`;
-    console.log("Deployed Dice Game Contract Balance", formatEther(BigInt(balanceHex)));
+    console.log("Deployed Dice Game Contract Balance", formatEther(await getBalance()));
   },
   { tags: ["DiceGame"] },
 );

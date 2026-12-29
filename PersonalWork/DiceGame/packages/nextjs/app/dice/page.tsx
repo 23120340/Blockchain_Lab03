@@ -14,6 +14,8 @@ import {
 } from "~~/hooks/scaffold-eth";
 
 const ROLL_ETH_VALUE = "0.002";
+// Set by hand, because estimating gas fails whenever the current block is not a winning one
+const RIGGED_ROLL_GAS = 200_000n;
 const MAX_TABLE_ROWS = 10;
 
 const DiceGame: NextPage = () => {
@@ -84,6 +86,9 @@ const DiceGame: NextPage = () => {
 
   const { writeContractAsync: writeRiggedRollAsync, isError: riggedRollError } = useScaffoldWriteContract({
     contractName: "RiggedRoll",
+    // A simulation runs against the current block, but the roll depends on the block the transaction lands in.
+    // Simulating first would only reject transactions that could still win.
+    disableSimulate: true,
   });
 
   const immediateStopRolling = useCallback(() => {
@@ -150,14 +155,14 @@ const DiceGame: NextPage = () => {
               <Amount amount={Number(riggedRollBalance?.formatted || 0)} showUsdPrice className="text-lg" />
             </div>
           </div>
-          {/* <button
+          <button
             onClick={async () => {
               if (!rolled) {
                 setRolled(true);
               }
               setIsRolling(true);
               try {
-                await writeRiggedRollAsync({ functionName: "riggedRoll" });
+                await writeRiggedRollAsync({ functionName: "riggedRoll", gas: RIGGED_ROLL_GAS });
               } catch (err) {
                 console.error("Error calling riggedRoll function", err);
                 immediateStopRolling();
@@ -167,7 +172,7 @@ const DiceGame: NextPage = () => {
             className="mt-2 btn btn-secondary btn-xl normal-case font-xl text-lg"
           >
             Rigged Roll!
-          </button> */}
+          </button>
 
           <div className="flex mt-8">
             {rolled ? (
