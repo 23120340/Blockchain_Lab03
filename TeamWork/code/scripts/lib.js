@@ -4,7 +4,7 @@ const path = require("path");
 const hre = require("hardhat");
 
 const CODE = path.join(__dirname, "..");
-// Trong repo: Blockchain_Lab03/Team/{code,frontend}. Trong ZIP nộp: Code/ (nội dung code/) và Code/frontend/.
+// Trong repo: Blockchain_Lab03/TeamWork/{code,frontend}. Trong ZIP nộp: Code/ (nội dung code/) và Code/frontend/.
 const FRONTEND = [path.join(CODE, "..", "frontend"), path.join(CODE, "frontend")].find((p) => fs.existsSync(path.join(p, "package.json"))) || path.join(CODE, "frontend");
 
 function deploymentPath(network = hre.network.name) {

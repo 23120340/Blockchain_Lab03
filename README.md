@@ -10,7 +10,7 @@ PersonalWork/               bài cá nhân
   DiceGame/                 challenge 3
   BuildADEX/                challenge 4
   Oracles/                  challenge 5
-Team/                       bài nhóm
+TeamWork/                   bài nhóm
   report/                   báo cáo nhóm (Report.pdf)
   code/                     demo mở rộng: DEX theo thiết kế Uniswap v2
   frontend/                 web của demo mở rộng
@@ -44,14 +44,14 @@ Triển khai lên Sepolia và nộp: xem [HUONG_DAN_NOP.md](PersonalWork/BuildAD
 
 ## Bài nhóm
 
-Báo cáo: [Report.pdf](Team/report/Report.pdf). Chạy demo mở rộng:
+Báo cáo: [Report.pdf](TeamWork/report/Report.pdf). Chạy demo mở rộng:
 
 ```bash
-cd Team/code && npm ci
+cd TeamWork/code && npm ci
 npx hardhat test                            # 83 ca
 npx hardhat run scripts/sandwich-demo.js    # tấn công kẹp, có và không có giới hạn trượt giá
 ```
 
-Chạy web: xem [Team/code/README.md](Team/code/README.md).
+Chạy web: xem [TeamWork/code/README.md](TeamWork/code/README.md).
 
-Đóng gói: đặt `<MSSV>.pdf` của từng thành viên vào `Team/ca_nhan/`, rồi chạy `python Team/make_submission.py`.
+Đóng gói: đặt `<MSSV>.pdf` của từng thành viên vào `TeamWork/ca_nhan/`, rồi chạy `python TeamWork/make_submission.py`.

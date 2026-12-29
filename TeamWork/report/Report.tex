@@ -220,7 +220,9 @@ trạng thái cuối. Kiểm thử dùng một contract tấn công (\code{Withd
 Bài làm đạt 12/12 ca chính thức của challenge và 10/10 ca nhóm viết thêm: ba ví dụ số trong đề, mọi nhánh báo lỗi thiếu
 số dư hoặc allowance, tỉ lệ góp và rút khi pool lệch 1:1, tích $k$ không giảm qua 20 lượt swap, đổi đi rồi đổi về luôn
 lỗ phí, tấn công gọi lại và tấn công kẹp. Giao diện cũng được chạy thử trên trình duyệt qua đủ các thao tác swap hai
-chiều, approve, góp và rút; số dư pool thay đổi đúng sau từng giao dịch.
+chiều, approve, góp và rút; số dư pool thay đổi đúng sau từng giao dịch. Contract đã được triển khai lên testnet Sepolia tại
+\href{https://sepolia.etherscan.io/address/0x2fd785c55cdbb9a9fea430f34d9e214e890e09bf}{\code{0x2fd785c55cdbb9a9fea430f34d9e214e890e09bf}},
+với pool mồi 0,01~ETH và 10~BAL.
 
 \subsection{Hạn chế và hướng mở rộng}
 Checkpoint 9 của challenge nêu vấn đề tấn công kẹp và gợi ý cho phép một mức trượt giá. Nhóm đo thử trên \code{DEX.sol}:
@@ -416,15 +418,15 @@ và allowance chưa tải xong, bỏ qua bước approve. Kịch bản này ch�
 % ============================================================================
 \section{CÁCH CHẠY VÀ KỊCH BẢN DEMO}\label{sec:run}
 Mã nguồn: \url{https://github.com/23120340/Blockchain_Lab03}. Thư mục \code{PersonalWork/BuildADEX} là bài làm
-challenge, \code{Team/code} và \code{Team/frontend} là bản mở rộng.
+challenge, \code{TeamWork/code} và \code{TeamWork/frontend} là bản mở rộng.
 
 \textbf{Challenge.} Trong \code{PersonalWork/BuildADEX}: \code{yarn install}, rồi ở ba terminal chạy \code{yarn chain},
 \code{yarn deploy --reset}, \code{yarn start}; mở \code{http://localhost:3000/dex}. Kiểm thử: \code{yarn test}.
 
-\textbf{Bản mở rộng.} Chạy \code{npm ci} trong \code{Team/code} và \code{Team/frontend}. Trong \code{Team/code}: \code{npx hardhat node},
+\textbf{Bản mở rộng.} Chạy \code{npm ci} trong \code{TeamWork/code} và \code{TeamWork/frontend}. Trong \code{TeamWork/code}: \code{npx hardhat node},
 rồi \code{npx hardhat run scripts/deploy.js --network localhost}. Script triển khai Factory, Router, ba token thử (TKA, TKB
 18 số thập phân; TKC 6 số thập phân), hai pool TKA/TKB và TKB/TKC, và oracle. Sau đó \code{npm run dev} trong
-\code{Team/frontend}; thêm mạng \code{http://127.0.0.1:8545} (chainId 31337) vào MetaMask. Bản mở rộng mới chạy trên mạng
+\code{TeamWork/frontend}; thêm mạng \code{http://127.0.0.1:8545} (chainId 31337) vào MetaMask. Bản mở rộng mới chạy trên mạng
 cục bộ; script có sẵn cấu hình Sepolia nhưng chưa được chạy thử trên đó.
 
 \textbf{Kịch bản demo.}

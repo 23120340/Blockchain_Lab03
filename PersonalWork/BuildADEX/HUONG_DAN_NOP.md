@@ -48,11 +48,11 @@ git add . && git commit -m "Deploy to Sepolia" && git push
 ```
 
 ## 8. Đóng gói bài nộp của nhóm
-Mỗi người có một file `<MSSV>.pdf` (link repo và ảnh chụp submission của challenge 0 đến 5). Đặt cả 4 file vào `../../Team/ca_nhan/`, rồi:
+Mỗi người có một file `<MSSV>.pdf` (link repo và ảnh chụp submission của challenge 0 đến 5). Đặt cả 4 file vào `../../TeamWork/ca_nhan/`, rồi:
 ```
-python ../../Team/make_submission.py
+python ../../TeamWork/make_submission.py
 ```
-**Xong khi:** có `../../Team/submission/<4 MSSV>.zip`, gồm 4 file cá nhân và báo cáo nhóm.
+**Xong khi:** có `../../TeamWork/submission/<4 MSSV>.zip`, gồm 4 file cá nhân và báo cáo nhóm.
 
 ## Chạy thử trên máy
 Ba terminal: `yarn chain`, `yarn deploy --reset`, `yarn start`, rồi mở http://localhost:3000/dex. Chạy test: `yarn test`.

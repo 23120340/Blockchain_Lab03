@@ -129,7 +129,7 @@ describe("Bổ sung: DEX", function () {
     expect(await attacker.tokenReserveSeen()).to.be.closeTo(e("5"), 1n);
   });
 
-  // Cùng tỉ lệ với demo của bản mở rộng (../../../../Team/code/scripts/sandwich-demo.js): pool 1:1, nạn nhân đổi 1%, kẻ tấn công 5%.
+  // Cùng tỉ lệ với demo của bản mở rộng (../../../../TeamWork/code/scripts/sandwich-demo.js): pool 1:1, nạn nhân đổi 1%, kẻ tấn công 5%.
   it("hạn chế đã biết: ethToToken không có mức nhận tối thiểu nên bị tấn công kẹp", async function () {
     const { user: victim, other: attacker, balloons, dex, dexAddress } = await pool("500", "500");
     const quoted = await dex.price(e("5"), e("500"), e("500"));

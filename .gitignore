@@ -4,13 +4,13 @@ node_modules/
 .review/
 submission/
 ca_nhan/
-Team/report/*.aux
-Team/report/*.log
-Team/report/*.out
+TeamWork/report/*.aux
+TeamWork/report/*.log
+TeamWork/report/*.out
 # Cấu hình công cụ AI đi kèm bộ khung Scaffold-ETH, không thuộc bài làm
 PersonalWork/*/.agents/
 PersonalWork/*/.ai/
 PersonalWork/*/.claude/
 PersonalWork/*/.cursor/
 PersonalWork/*/.opencode/
-Team/report/build.log
+TeamWork/report/build.log
