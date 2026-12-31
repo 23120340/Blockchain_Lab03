@@ -6,9 +6,11 @@
 \setmainfont{Times New Roman}
 \setmonofont[Scale=0.85]{Consolas}
 \usepackage{setspace}
-\usepackage{graphicx,booktabs,tabularx,array,enumitem,xcolor,titlesec,tikz,fancyhdr,caption,amsmath,amssymb,multirow,float}
+\usepackage{graphicx,booktabs,tabularx,array,enumitem,xcolor,titlesec,tikz,fancyhdr,caption,amsmath,amssymb,multirow,float,pgfplots,fvextra}
 \usepackage[hidelinks]{hyperref}
 \usetikzlibrary{arrows.meta,positioning,calc,fit}
+\pgfplotsset{compat=1.16,every axis/.append style={/pgf/number format/use comma,font=\footnotesize}}
+\DefineVerbatimEnvironment{sol}{Verbatim}{fontsize=\small,frame=single,framesep=5pt,rulecolor=\color{black!35},breaklines,samepage=true,baselinestretch=1}
 
 \setstretch{1.08}
 \setlength{\parindent}{0.8cm}
@@ -78,7 +80,9 @@ CHALLENGE 4 -- BUILD A DEX\\TÌM HIỂU VÀ DEMO MỞ RỘNG\par}
 \begin{tabular}{@{}l l l@{}}
 \multicolumn{3}{@{}l}{\textbf{Giảng viên hướng dẫn:} Ngô Đình Hy}\\[8pt]
 \multicolumn{3}{@{}l}{\textbf{Nhóm sinh viên thực hiện:}}\\[3pt]
-\hspace*{1em} & Nguyễn Trọng Phúc & 23120332\\
+\hspace*{1em} & Lê Tuấn Kiệt & 23120287\\
+& Nguyễn Lê Anh Kiệt & 23120288\\
+& Nguyễn Trọng Phúc & 23120332\\
 & Phạm Minh Quân & 23120340\\
 \end{tabular}\par}
 \vfill
@@ -107,10 +111,27 @@ Phần mở rộng không làm: ETH gốc, sổ lệnh, thanh khoản tập trun
 % ============================================================================
 \section{CÁC LOẠI DEX VÀ AMM}\label{sec:model}
 DEX chia hai họ~\cite{sok}. \emph{Sàn sổ lệnh} khớp lệnh mua và bán như sàn truyền thống (Gnosis, dYdX;
-EtherDelta và 0x giữ sổ lệnh ngoài chuỗi). \emph{AMM} thay người khớp lệnh bằng một pool thanh khoản và một
-hàm bảo toàn định giá theo thuật toán, nên không phải lưu trạng thái sổ lệnh, việc vốn rất tốn kém trên sổ
-cái phân tán~\cite{sok}. Trong họ AMM có các biến thể: tích không đổi (Uniswap v2, SushiSwap), trọng số
-(Balancer), StableSwap (Curve), thanh khoản tập trung (Uniswap v3~\cite{v3wp}) và PMM dựa oracle ngoài (DODO).
+EtherDelta và 0x giữ sổ lệnh ngoài chuỗi): người mua phải chờ có người bán ở mức giá phù hợp. \emph{Tạo lập thị trường
+tự động} (AMM) thay người khớp lệnh bằng một \emph{pool} chứa sẵn hai hay nhiều loại token. Người góp thanh khoản (LP) gửi token
+vào pool và hưởng phí; người đổi token giao dịch thẳng với pool, theo giá do một \emph{hàm bảo toàn} tính ra từ lượng
+token còn lại. Nhờ vậy AMM không phải lưu sổ lệnh, việc vốn rất tốn kém trên sổ cái phân tán~\cite{sok}.
+
+Các AMM khác nhau chủ yếu ở hàm bảo toàn. Bảng~\ref{tab:loai} so sánh sàn sổ lệnh với bốn AMM tiêu biểu.
+
+\begin{table}[!htbp]
+\centering\tablefont
+\caption{So sánh các loại DEX (tổng hợp từ~\cite{sok}; $r_k$ là dự trữ của token thứ $k$, $w_k$ là trọng số)}\label{tab:loai}
+\begin{tabularx}{\linewidth}{@{}P{2.3cm}P{3.9cm}Y Y@{}}
+\toprule
+\textbf{Loại} & \textbf{Cách định giá} & \textbf{Điểm mạnh} & \textbf{Điểm yếu}\\\midrule
+Sổ lệnh & Lệnh mua và bán khớp gần nhất & Giá do chính người mua và người bán đặt & Cần có người đối ứng; lưu sổ lệnh trên chuỗi tốn kém\\
+Uniswap v2 & $r_1 r_2=K$ & Đơn giản, ít gas; pool không bao giờ cạn hẳn & Lệnh lớn so với pool thì trượt giá nhiều\\
+Uniswap v3 & Như v2, nhưng thanh khoản dồn vào một khoảng giá & Dùng vốn hiệu quả hơn, trượt giá thấp hơn v2 & Lệnh đủ lớn có thể rút cạn một loại token; LP chịu rủi ro cao khi giá biến động mạnh\\
+Balancer & $\prod_k r_k^{w_k}=K$ & Pool có thể chứa hơn hai token & Công thức có số mũ, tính trên chuỗi phức tạp hơn\\
+Curve & Pha giữa tổng không đổi và tích không đổi & Trượt giá thấp với các token cùng neo giá (USDC và DAI) & Được thiết kế riêng cho nhóm token cùng neo giá\\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 Challenge dùng mô hình tích không đổi. Phần mở rộng giữ mô hình này và theo thiết kế Uniswap v2 vì ba lý do. \emph{Đại diện:} phần lớn AMM hàng đầu (SushiSwap,
 PancakeSwap, QuickSwap\ldots) là bản sao Uniswap với chỉnh sửa nhỏ về phí và phần thưởng~\cite[§4.1.6]{sok}.
@@ -118,43 +139,106 @@ PancakeSwap, QuickSwap\ldots) là bản sao Uniswap với chỉnh sửa nhỏ v�
 arbitrage, nên pool tự định giá mà không cần oracle~\cite{angeris}. \emph{Có tài liệu gốc đầy đủ:} whitepaper
 giải thích từng quyết định thiết kế, mã nguồn v2-core và v2-periphery công khai để đối chiếu từng dòng.
 Thanh khoản tập trung hiệu quả vốn hơn nhưng mỗi LP có nhiều vị thế theo khoảng giá, toán và kế toán phí quá
-lớn cho một bài lab; StableSwap chỉ hợp với tài sản cùng neo giá; PMM phụ thuộc oracle ngoài chuỗi.
+lớn cho một bài lab; StableSwap (Curve) chỉ hợp với tài sản cùng neo giá; PMM (DODO) phụ thuộc oracle ngoài chuỗi.
 
 % ============================================================================
 \section{TOÁN HỌC AMM}\label{sec:math}
 Ký hiệu $x,y$ là dự trữ của hai tài sản (token0, token1) trước giao dịch, $T$ là tổng cung LP token; phí 0,30\% viết thành
 hệ số $997/1000$. Mọi phép tính dùng số nguyên và làm tròn có lợi cho pool~\cite{v2wp,v2lib}.
 
-\textbf{Swap.} Giá giao ngay của token0 là $p=y/x$. Đưa vào $\Delta x$ nhận về
+\subsection{Từ $x\cdot y=k$ đến công thức swap}
+Quy tắc gốc là tích hai dự trữ không đổi qua mỗi lần đổi. Giá không do ai đặt ra: token nào bị rút bớt thì còn ít hơn nên đắt lên.
+Trước hết bỏ qua phí. Người dùng đưa vào $\Delta x$ và nhận $\Delta y$, tích trước và sau phải bằng nhau:
+\[
+(x+\Delta x)(y-\Delta y)=x\,y\quad\Longrightarrow\quad \Delta y=y-\frac{x\,y}{x+\Delta x}=\frac{\Delta x\,y}{x+\Delta x}.
+\]
+Phí 0,3\% trừ trên đầu vào, nghĩa là chỉ $\frac{997}{1000}\Delta x$ được tính vào công thức. Thay $\Delta x$ bằng lượng này
+rồi nhân cả tử và mẫu với 1000, vì Solidity không có số thập phân, ta được công thức thứ nhất dưới đây. Công thức thứ hai
+giải ngược: muốn nhận đúng $\Delta y$ thì phải đưa vào bao nhiêu.
 \[
 \Delta y=\left\lfloor\frac{997\,\Delta x\,y}{1000\,x+997\,\Delta x}\right\rfloor \quad(\code{price}),\qquad
 \Delta x=\left\lfloor\frac{1000\,x\,\Delta y}{997\,(y-\Delta y)}\right\rfloor+1 \quad(\code{getAmountIn}).
 \]
+
+\textbf{Ví dụ.} Pool có 100 ETH và 100 BAL, giá giao ngay là $y/x=1$ BAL cho 1 ETH. Một người đổi 10 ETH:
+\begin{itemize}
+  \item Không có phí, người đó nhận $\frac{10\times100}{110}\approx9{,}0909$ BAL, vì tích phải giữ nguyên $110\times90{,}9091\approx10\,000$.
+  \item Có phí 0,3\%, người đó nhận $\frac{9970\times100}{100\,000+9970}\approx9{,}0661$ BAL, tức trung bình 0,9066 BAL cho 1 ETH.
+  \item Sau giao dịch, pool có 110 ETH và 90,9339 BAL. Giá giao ngay còn khoảng 0,8267 BAL cho 1 ETH, còn $k$ tăng từ
+        10\,000 lên khoảng 10\,002,73 nhờ phí ở lại pool.
+\end{itemize}
+Người dùng nhận ít hơn mức giá ban đầu khoảng 9,3\%, phần lớn do lệnh quá lớn so với pool chứ không phải do phí.
+Hình~\ref{fig:duong} (trái) vẽ lại giao dịch này trên đường cong.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth,height=6cm,xmin=60,xmax=160,ymin=55,ymax=165,xlabel={ETH trong pool},ylabel={BAL trong pool},
+  axis lines=left,xtick={80,100,120,140},ytick={80,100,120,140},title={Swap trên đường cong $x\cdot y=k$}]
+\addplot[thick,blue!60!black,domain=62:158,samples=80]{10000/x};
+\draw[dashed,gray] (axis cs:100,100)--(axis cs:110,100)--(axis cs:110,90.93);
+\addplot[only marks,mark=*,mark size=1.8pt] coordinates {(100,100) (110,90.93)};
+\node[anchor=south west] at (axis cs:100,102) {Trước: 100 / 100};
+\node[anchor=west] at (axis cs:112,92) {Sau: 110 / 90,93};
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.49\linewidth,height=6cm,xmin=0,xmax=5.3,ymin=-45,ymax=5,xlabel={Giá mới / giá lúc góp ($r$)},ylabel={So với giữ token (\%)},
+  axis lines=left,xtick={0,1,2,3,4,5},title={Impermanent loss}]
+\addplot[thick,red!65!black,domain=0.1:5,samples=140]{100*(2*sqrt(x)/(1+x)-1)};
+\addplot[only marks,mark=*,mark size=1.8pt] coordinates {(0.5,-5.72) (1,0) (2,-5.72) (4,-20)};
+\node[anchor=south west] at (axis cs:2,-5.7) {$-5{,}7\%$};
+\node[anchor=south west] at (axis cs:3.95,-20) {$-20\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Trái: đổi 10 ETH trong pool 100 ETH / 100 BAL. Phải: mức thiệt của LP so với giữ nguyên token, chưa cộng phí thu được.}\label{fig:duong}
+\end{figure}
+
 Công thức thứ nhất dùng chung cho cả hai phần (bản mở rộng đặt tên hàm là \code{getAmountOut}); công thức thứ hai và phép kiểm dưới đây chỉ có ở phần mở rộng, nơi
 mỗi pool là một contract Pair. Pair không tin con số người dùng khai: nó đo lượng vào bằng chênh lệch giữa số dư thực và dự trữ đã lưu, rồi
 kiểm tra bất biến sau phí (whitepaper, phương trình~11):
 \[
 (1000\,x_1-3\,x_{in})(1000\,y_1-3\,y_{in}) \ge 1000^2\,x_0\,y_0 .
 \]
-Phí ở lại pool nên $k$ tăng sau mỗi swap; đó là thu nhập của người góp thanh khoản.
+Phí ở lại pool nên $k$ tăng sau mỗi swap; đó là thu nhập của LP.
 
-\textbf{Ảnh hưởng giá.} Chia giá thực hiện cho giá giao ngay (bỏ qua làm tròn) được
+\subsection{Ảnh hưởng giá}
+Lệnh càng lớn so với pool thì giá thực hiện càng xấu. Chia giá thực hiện cho giá giao ngay (bỏ qua làm tròn) được
 $\frac{\Delta x/\Delta y}{x/y}-1=(\tfrac{1000}{997}-1)+\tfrac{\Delta x}{x}\approx 0{,}30\%+\tfrac{\Delta x}{x}$.
 Giao diện hiện \emph{ảnh hưởng giá} không tính phí $I=\frac{997\Delta x}{1000x+997\Delta x}$: lệnh bằng 1\%
 dự trữ cho $I\approx0{,}99\%$, lệnh 10\% cho $I\approx9{,}07\%$. Với tuyến nhiều chặng, giao diện dùng dạng tổng
 quát $I=1-\Delta_{out}\big/\big(\Delta_{in}\prod_i 0{,}997\,y_i/x_i\big)$, trùng với công thức trên khi chỉ một chặng.
 
-\textbf{Thanh khoản (phần mở rộng).} Lần góp đầu nhận $L_0=\sqrt{\Delta x\,\Delta y}-1000$; 1000 đơn vị (\code{MINIMUM_LIQUIDITY})
+\subsection{Góp và rút thanh khoản (phần mở rộng)}
+LP nhận LP token, tượng trưng cho tỉ lệ sở hữu pool. Lần góp đầu nhận $L_0=\sqrt{\Delta x\,\Delta y}-1000$; 1000 đơn vị (\code{MINIMUM_LIQUIDITY})
 bị khóa vĩnh viễn để kiểu tấn công thổi giá LP token trở nên đắt (§3.4 whitepaper). Các lần sau nhận
 $L=\min(\Delta x\,T/x,\ \Delta y\,T/y)$; phần dư của phía góp nhiều hơn thành quà tặng cho pool, vì vậy Router
 tính trước lượng cân bằng bằng $\code{quote}=\lfloor\Delta x\,y/x\rfloor$. Rút $L$ LP nhận
 $\lfloor L\,x_{bal}/T\rfloor$ và $\lfloor L\,y_{bal}/T\rfloor$ theo \emph{số dư thực}. Lượng trả ra luôn làm tròn
 xuống, lượng phải đưa vào làm tròn lên; làm tròn sai chiều ở bất kỳ chỗ nào là lỗ rò rút dần tiền của pool.
 
-\textbf{Giới hạn số và impermanent loss.} Dự trữ lưu trong \code{uint112}: nếu hai số dư còn trong giới hạn
-thì tích của chúng nhân $1000^2$ tối đa 244 bit, phép kiểm $k$ không thể tràn \code{uint256}. Khi giá token0
-đổi theo hệ số $r$, giá trị phần của LP so với giữ nguyên hai token là $\mathrm{IL}(r)=\frac{2\sqrt r}{1+r}-1$
-(SoK gọi là \emph{divergence loss}~\cite[§2.4.3]{sok}): giá gấp đôi hoặc giảm nửa mất 5,7\%, gấp bốn mất 20\%.
+\textbf{Giới hạn số.} Dự trữ lưu trong \code{uint112}: nếu hai số dư còn trong giới hạn thì tích của chúng nhân
+$1000^2$ tối đa 244 bit, phép kiểm $k$ không thể tràn \code{uint256}. Bảng~\ref{tab:vec} là các số mẫu dùng để kiểm công thức.
+
+\subsection{Impermanent loss}
+Khi giá trên thị trường đổi, người kinh doanh chênh lệch giá sẽ mua token rẻ trong pool cho đến khi giá của pool khớp với
+thị trường. Hệ quả là LP luôn còn lại nhiều token mất giá hơn và ít token tăng giá hơn so với lúc góp. Khoản thiệt so với
+việc chỉ giữ token trong ví gọi là \emph{impermanent loss} (SoK gọi là \emph{divergence loss}~\cite[§2.4.3]{sok}).
+
+\textbf{Ví dụ.} Một người góp 10 ETH và 1000 BAL khi 1 ETH = 100 BAL, nên $k=10\,000$. Sau đó 1 ETH = 400 BAL. Nếu bỏ qua phí, pool phải
+thỏa đồng thời $x\,y=10\,000$ và $y/x=400$, suy ra $x=5$ ETH và $y=2000$ BAL.
+\begin{itemize}
+  \item Phần trong pool trị giá $5\times400+2000=4000$ BAL.
+  \item Nếu chỉ giữ trong ví: $10\times400+1000=5000$ BAL.
+\end{itemize}
+Người góp vẫn có nhiều hơn 2000 BAL ban đầu, nhưng ít hơn 20\% so với không góp. Tổng quát, với giá đầu $p$ và giá mới
+$rp$, từ $x\,y=k$ có $x=\sqrt{k/(rp)}$ và $y=\sqrt{k\,rp}$. Phần trong pool trị giá $2\sqrt{k\,rp}$, còn giữ token trị giá
+$(1+r)\sqrt{kp}$, do đó
+\[
+\mathrm{IL}(r)=\frac{2\sqrt r}{1+r}-1 .
+\]
+Giá gấp đôi hoặc giảm nửa đều mất 5,7\%, gấp bốn mất 20\% (Hình~\ref{fig:duong}, phải). Khoản này bằng 0 nếu giá trở về mức
+cũ, và chỉ thành lỗ thật khi rút. LP chỉ có lợi hơn việc giữ token khi phí thu được lớn hơn khoản thiệt.
 
 \begin{table}[!htbp]
 \centering\tablefont
@@ -196,6 +280,57 @@ Phần góp (LPT) chỉ là số ghi trong \code{mapping}, không phải token. 
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\subsection{Các đoạn mã chính}
+Các đoạn dưới đây trích từ \code{DEX.sol}, lược bớt chú thích và phần phát sự kiện.
+
+\textbf{Tính giá.} Hàm \code{price} là công thức ở mục~\ref{sec:math} viết lại bằng số nguyên. Phép nhân luôn làm trước phép
+chia để không mất phần lẻ; phép chia làm tròn xuống nên phần dư thuộc về pool.
+\nopagebreak
+\begin{sol}
+function price(uint256 xInput, uint256 xReserves, uint256 yReserves)
+    public pure returns (uint256 yOutput) {
+    uint256 xInputWithFee = xInput * 997;
+    uint256 numerator = xInputWithFee * yReserves;
+    uint256 denominator = (xReserves * 1000) + xInputWithFee;
+    return numerator / denominator;
+}
+\end{sol}
+
+\textbf{Đổi ETH lấy BAL.} Khi thân hàm chạy, \code{address(this).balance} đã gồm số ETH vừa gửi. Nếu không trừ
+\code{msg.value}, dự trữ bị tính thừa và người dùng nhận thiếu BAL.
+\nopagebreak
+\begin{sol}
+function ethToToken() public payable returns (uint256 tokenOutput) {
+    if (msg.value == 0) revert InvalidEthAmount();
+    uint256 ethReserve = address(this).balance - msg.value;
+    uint256 tokenReserve = token.balanceOf(address(this));
+    tokenOutput = price(msg.value, ethReserve, tokenReserve);
+    if (!token.transfer(msg.sender, tokenOutput)) revert TokenTransferFailed();
+}
+\end{sol}
+
+\textbf{Góp thanh khoản.} Người góp chỉ chọn số ETH; contract tính số BAL theo tỉ lệ hiện tại nên giá không đổi (chỉ lệch do
+làm tròn). LPT được cấp theo tỉ lệ ETH góp trên ETH đang có trong pool.
+\nopagebreak
+\begin{sol}
+tokensDeposited = ((msg.value * tokenReserve) / ethReserve) + 1;
+_checkTokenFunds(tokensDeposited);
+uint256 liquidityMinted = (msg.value * totalLiquidity) / ethReserve;
+liquidity[msg.sender] += liquidityMinted;
+totalLiquidity += liquidityMinted;
+\end{sol}
+
+\textbf{Rút thanh khoản.} Thứ tự các dòng ở đây là có chủ ý: ghi sổ trước, chuyển BAL, rồi gửi ETH sau cùng. Mục tiếp theo giải thích lý do.
+\nopagebreak
+\begin{sol}
+ethAmount = (amount * address(this).balance) / totalLiquidity;
+tokenAmount = (amount * token.balanceOf(address(this))) / totalLiquidity;
+liquidity[msg.sender] = available - amount;
+totalLiquidity -= amount;
+if (!token.transfer(msg.sender, tokenAmount)) revert TokenTransferFailed();
+_sendEth(ethAmount);
+\end{sol}
 
 \begin{figure}[!htbp]
 \centering

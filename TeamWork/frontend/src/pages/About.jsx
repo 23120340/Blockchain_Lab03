@@ -3,7 +3,10 @@ import GlassCard from "../components/GlassCard";
 import { useReveal } from "../lib/hooks";
 
 // Trang giới thiệu: một trang cuộn — DEX là gì, AMM định giá thế nào, rủi ro cho người dùng, thành viên nhóm.
+// Danh sách thành viên lấy theo nhóm của các lab trước; sửa ở đây nếu nhóm Lab03 khác.
 const TEAM = [
+  { id: "23120287", name: "Lê Tuấn Kiệt" },
+  { id: "23120288", name: "Nguyễn Lê Anh Kiệt" },
   { id: "23120332", name: "Nguyễn Trọng Phúc" },
   { id: "23120340", name: "Phạm Minh Quân" },
 ];
@@ -102,7 +105,7 @@ export default function About() {
         <h2 className="reveal flex items-center gap-3 text-5xl sm:text-6xl">
           Thành viên nhóm <Users size={34} strokeWidth={1.5} />
         </h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {TEAM.map((m, i) => (
             <GlassCard key={m.id} className="reveal p-6" style={{ "--d": `${i * 90}ms` }}>
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/25 text-lg font-semibold">
